@@ -55,13 +55,10 @@ python sd-stable-diffusion-webui.py
 
 bash
 複製程式碼
-`conda activate rope-env
-set PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.1\bin;%PATH%
-set CUDA_HOME=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.1`
-
 conda activate rope-env
 set PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.1\bin;%PATH%
 set CUDA_HOME=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.1
+
 # 運行程序
 python rope.py
 這樣，你可以在同一台機器上運行不同版本的CUDA來支持不同的程序。
