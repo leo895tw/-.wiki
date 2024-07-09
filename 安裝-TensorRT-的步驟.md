@@ -65,3 +65,39 @@ bash
 複製程式碼
 ldconfig -p | grep nvinfer
 這應該會列出已安裝的 TensorRT 庫。
+
+
+3. 驗證安裝
+確保 TensorRT 庫正確安裝並可被發現。可以通過以下命令檢查：
+
+bash
+複製程式碼
+ldconfig -p | grep nvinfer
+這應該會列出已安裝的 TensorRT 庫。
+
+4. 更新 Python 環境
+如果你在使用 Python 環境，確保你的 onnxruntime 和 tensorflow 等庫是最新版本，並且支持 TensorRT：
+
+bash
+複製程式碼
+pip install onnxruntime-gpu tensorflow-gpu --upgrade
+5. 配置 TensorRT
+在你的 Python 代碼中，確認 TensorRT 設置如下：
+
+python
+複製程式碼
+import onnxruntime as ort
+
+providers = [
+    ('TensorrtExecutionProvider', {
+        'trt_engine_cache_enable': True,
+        'trt_engine_cache_path': 'tensorrt-engines',
+        'trt_timing_cache_enable': True,
+        'trt_timing_cache_path': 'tensorrt-engines',
+        'trt_dump_ep_context_model': True,
+        'trt_ep_context_file_path': 'tensorrt-engines'
+    }),
+    'CUDAExecutionProvider', 'CPUExecutionProvider'
+]
+
+session = ort.InferenceSession('model.onnx', providers=providers)
